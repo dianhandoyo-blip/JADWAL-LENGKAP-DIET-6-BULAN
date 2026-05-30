@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadwal Diet 6 Bulan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --card2: #1c2330;
+    --border: #30363d;
+    --green: #3fb950;
+    --green-dim: #1a4a1f;
+    --yellow: #d29922;
+    --yellow-dim: #3d2e00;
+    --blue: #58a6ff;
+    --blue-dim: #0d2545;
+    --orange: #f78166;
+    --orange-dim: #3d1a12;
+    --purple: #bc8cff;
+    --purple-dim: #2d1f4e;
+    --text: #e6edf3;
+    --muted: #7d8590;
+    --accent: #3fb950;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+
+  .header {
+    text-align: center;
+    padding: 32px 0 40px;
+    position: relative;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(63,185,80,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--green-dim);
+    color: var(--green);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--green);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 6vw, 42px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  h1 span { color: var(--green); }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 500px;
+    margin: 28px auto 0;
+  }
+
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--green);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    max-width: 620px;
+    margin: 32px auto 20px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex-shrink: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .tab:hover { border-color: var(--green); color: var(--text); }
+  .tab.active {
+    background: var(--green-dim);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .section { display: none; max-width: 620px; margin: 0 auto; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* JADWAL HARIAN */
+  .day-section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 24px 0 10px;
+  }
+
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 42px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .time-block {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 6px;
+    position: relative;
+    animation: fadeIn 0.4s ease both;
+  }
+
+  .time-label {
+    width: 36px;
+    flex-shrink: 0;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: right;
+    padding-top: 12px;
+    line-height: 1;
+  }
+
+  .dot-wrap {
+    flex-shrink: 0;
+    width: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+    border: 2px solid var(--bg);
+  }
+
+  .dot.eat { background: var(--green); box-shadow: 0 0 6px rgba(63,185,80,0.5); }
+  .dot.sleep { background: var(--purple); box-shadow: 0 0 6px rgba(188,140,255,0.4); }
+  .dot.move { background: var(--blue); box-shadow: 0 0 6px rgba(88,166,255,0.4); }
+  .dot.water { background: var(--blue); }
+  .dot.snack { background: var(--yellow); }
+  .dot.rest { background: var(--orange); }
+
+  .block-card {
+    flex: 1;
+    border-radius: 10px;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    margin-bottom: 2px;
+  }
+
+  .block-card.eat { background: rgba(63,185,80,0.07); border-color: rgba(63,185,80,0.2); }
+  .block-card.sleep { background: rgba(188,140,255,0.07); border-color: rgba(188,140,255,0.2); }
+  .block-card.move { background: rgba(88,166,255,0.07); border-color: rgba(88,166,255,0.2); }
+  .block-card.snack { background: rgba(210,153,34,0.07); border-color: rgba(210,153,34,0.2); }
+  .block-card.rest { background: rgba(247,129,102,0.06); border-color: rgba(247,129,102,0.15); }
+  .block-card.water { background: rgba(88,166,255,0.05); border-color: rgba(88,166,255,0.15); }
+
+  .block-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .block-title .icon { font-size: 14px; }
+  .block-detail { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 300; line-height: 1.5; }
+
+  /* MEAL PLAN */
+  .week-grid { display: grid; gap: 10px; }
+
+  .week-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .week-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .week-header:hover { background: var(--card2); }
+
+  .week-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .week-phase {
+    font-size: 11px;
+    font-weight: 300;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .phase-1 { background: var(--green-dim); color: var(--green); }
+  .phase-2 { background: var(--yellow-dim); color: var(--yellow); }
+  .phase-3 { background: var(--orange-dim); color: var(--orange); }
+
+  .week-body { padding: 14px 16px; display: none; }
+  .week-body.open { display: block; }
+
+  .meal-row {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .meal-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .meal-time {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    width: 70px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .meal-content { flex: 1; }
+  .meal-name { font-size: 13px; font-weight: 500; }
+  .meal-desc { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 300; }
+  .meal-kal { font-family: 'Syne', sans-serif; font-size: 10px; color: var(--green); font-weight: 600; }
+
+  /* OLAHRAGA */
+  .exercise-grid { display: grid; gap: 10px; }
+
+  .ex-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .ex-icon {
+    font-size: 28px;
+    width: 48px;
+    height: 48px;
+    background: var(--card2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ex-month {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .ex-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .ex-desc { font-size: 12px; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  .ex-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .ex-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0.5px;
+  }
+
+  .tag-blue { background: var(--blue-dim); color: var(--blue); }
+  .tag-green { background: var(--green-dim); color: var(--green); }
+  .tag-orange { background: var(--orange-dim); color: var(--orange); }
+
+  /* TIPS */
+  .tips-grid { display: grid; gap: 10px; }
+
+  .tip-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .tip-icon { font-size: 22px; flex-shrink: 0; }
+  .tip-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .tip-desc { font-size: 12px; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* PROGRESS */
+  .progress-grid { display: grid; gap: 10px; }
+
+  .prog-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .prog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .prog-month { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; }
+  .prog-range { font-size: 12px; color: var(--green); font-weight: 500; }
+
+  .prog-bar-bg {
+    height: 6px;
+    background: var(--card2);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  .prog-bar { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--green), #7ee787); transition: width 1s ease; }
+
+  .prog-note { font-size: 11px; color: var(--muted); font-weight: 300; }
+
+  /* chevron */
+  .chevron { font-size: 12px; color: var(--muted); transition: transform 0.2s; }
+  .chevron.open { transform: rotate(180deg); }
+
+  /* resep button */
+  .resep-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 5px;
+    font-size: 11px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--green-dim);
+    border: 1px solid rgba(63,185,80,0.3);
+    border-radius: 6px;
+    padding: 3px 9px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+  }
+  .resep-btn:hover { background: rgba(63,185,80,0.2); }
+
+  /* modal overlay */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 999;
+    padding: 20px 16px;
+    overflow-y: auto;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+
+  .modal-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 560px;
+    overflow: hidden;
+    animation: fadeIn 0.25s ease;
+    margin: auto;
+  }
+
+  .modal-header {
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .modal-close {
+    font-size: 20px;
+    color: var(--muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    line-height: 1;
+    padding: 2px 4px;
+  }
+  .modal-close:hover { color: var(--text); }
+
+  .modal-body { padding: 14px 16px 20px; }
+
+  .resep-section { margin-bottom: 14px; }
+  .resep-section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .bahan-list { list-style: none; display: grid; gap: 4px; }
+  .bahan-item {
+    font-size: 12px;
+    color: var(--text);
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    line-height: 1.4;
+  }
+  .bahan-item::before { content: '·'; color: var(--green); flex-shrink: 0; }
+
+  .step-list { list-style: none; display: grid; gap: 8px; counter-reset: steps; }
+  .step-item {
+    font-size: 12px;
+    color: var(--text);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.5;
+    counter-increment: steps;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    background: var(--green-dim);
+    color: var(--green);
+    border-radius: 50%;
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .resep-note {
+    background: var(--card2);
+    border-left: 3px solid var(--yellow);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 12px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+
+  .rotasi-label {
+    display: inline-block;
+    font-size: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .rot-a { background: var(--blue-dim); color: var(--blue); }
+  .rot-b { background: var(--purple-dim); color: var(--purple); }
+
+  /* warning box */
+  .warn-box {
+    background: rgba(210,153,34,0.08);
+    border: 1px solid rgba(210,153,34,0.3);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 12px;
+    color: #d29922;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">🎯 Program Diet Pribadi</div>
+  <h1>Jadwal Lengkap<br><span>Diet 6 Bulan</span></h1>
+  <p class="subtitle">Target 19–25 kg · Mulai dari sekarang</p>
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Bulan</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">25kg</div>
+      <div class="stat-label">Target</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">~500</div>
+      <div class="stat-label">Defisit kal/hari</div>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('jadwal')">📅 Jadwal Harian</button>
+  <button class="tab" onclick="showTab('makan')">🍱 Meal Plan</button>
+  <button class="tab" onclick="showTab('olahraga')">🏃 Olahraga</button>
+  <button class="tab" onclick="showTab('progress')">📊 Progress</button>
+  <button class="tab" onclick="showTab('tips')">💡 Tips</button>
+</div>
+
+<!-- JADWAL HARIAN -->
+<div id="jadwal" class="section active">
+  <div class="warn-box">
+    ⚠️ <span>Tidur total <strong>6 jam</strong> (malam 4 jam + siang 2 jam). Konsisten di jam yang sama setiap hari supaya tubuh adaptasi.</span>
+  </div>
+
+  <div class="day-section-label">Dini Hari — Pagi</div>
+  <div class="timeline">
+    <div class="time-block">
+      <div class="time-label">03.00</div>
+      <div class="dot-wrap"><div class="dot rest"></div></div>
+      <div class="block-card rest">
+        <div class="block-title"><span class="icon">⏰</span> Bangun</div>
+        <div class="block-detail">Minum 1 gelas air putih hangat dulu sebelum apapun</div>
+      </div>
+    </div>
+    <div class="time-block">
+      <div class="time-label">03.30</div>
+      <div class="dot-wrap"><div class="dot eat"></div></div>
+      <div class="block-card eat">
+        <div class="block-title"><span class="icon">🍳</span> Sarapan</div>
+        <div class="block-detail">2 telur rebus/dadar + jagung rebus ½ tongkol<br>~250–300 kalori</div>
+      </div>
+    </div>
+    <div class="time-block">
+      <div class="time-label">05.00</div>
+      <div class="dot-wrap"><div class="dot water"></div></div>
+      <div class="block-card water">
+        <div class="block-title"><span class="icon">💧</span> Minum Air</div>
+        <div class="block-detail">1–2 gelas air putih. Target 2.5L per hari total</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-section-label">Pagi — Siang</div>
+  <div class="timeline">
+    <div class="time-block">
+      <div class="time-label">07.00</div>
+      <div class="dot-wrap"><div class="dot move"></div></div>
+      <div class="block-card move">
+        <div class="block-title"><span class="icon">🚶</span> Olahraga Pagi</div>
+        <div class="block-detail">Jalan 10.000 langkah (~60–75 menit)<br>Bisa dibagi: 6.000 pagi + 4.000 sore</div>
+      </div>
+    </div>
+    <div class="time-block">
+      <div class="time-label">09.00</div>
+      <div class="dot-wrap"><div class="dot snack"></div></div>
+      <div class="block-card snack">
+        <div class="block-title"><span class="icon">🍍</span> Snack</div>
+        <div class="block-detail">Nanas potong 1 mangkok kecil (jangan saat perut kosong total)<br>~60–80 kalori</div>
+      </div>
+    </div>
+    <div class="time-block">
+      <div class="time-label">10.00</div>
+      <div class="dot-wrap"><div class="dot water"></div></div>
+      <div class="block-card water">
+        <div class="block-title"><span class="icon">💧</span> Minum Air</div>
+        <div class="block-detail">1–2 gelas air putih</div>
+      </div>
+    </div>
+    <div class="time-block">
+      <div class="time-label">12.00</div>
+      <div class="dot-wrap"><div class="dot eat"></div></div>
+      <div class="block-card eat">
+        <div class="block-title"><span class="icon">🥗</span> Makan Siang</div>
+        <div class="block-detail">Sayur bening jagung wortel + tahu kukus/bakar<br>Nasi putih max ¼ centong (Bln 1–2) → skip (Bln 5–6)<br>~300–400 kalori</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-section-label">Siang — Sore</div>
+  <div class="timeline">
+    <div class="time-block">
+      <div class="time-label">13.00</div>
+      <div class="dot-wrap"><div class="dot sleep"></div></div>
+      <div class="block-card sleep">
+        <div class="block-title"><span class="icon">😴</span> Tidur Siang</div>
+        <div class="block-detail">2 jam — jangan lewat jam 15.00 supaya nggak ganggu tidur malam</div>
+      </div>
+    </div>
+    <div class="time-block">
+      <div class="time-label">15.00</div>
+      <div class="dot-wrap"><div class="dot rest"></div></div>
+      <div class="block-card rest">
+        <div class="block-title"><span class="icon">☀️</span> Bangun Siang</div>
+        <div class="block-detail">Langsung minum air putih. Aktivitas ringan</div>
+      </div>
+    </div>
+    <div class="time-block">
+      <div class="time-label">16.00</div>
+      <div class="dot-wrap"><div class="dot move"></div></div>
+      <div class="block-card move">
+        <div class="block-title"><span class="icon">🚶</span> Jalan Sore (opsional)</div>
+        <div class="block-detail">Sisa langkah jika pagi belum 10.000 langkah</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-section-label">Malam</div>
+  <div class="timeline">
+    <div class="time-block">
+      <div class="time-label">18.00</div>
+      <div class="dot-wrap"><div class="dot eat"></div></div>
+      <div class="block-card eat">
+        <div class="block-title"><span class="icon">🍲</span> Makan Malam</div>
+        <div class="block-detail">Sup tahu telur wortel bayam — <strong>tanpa nasi</strong><br>Makan sebelum jam 19.00 penting!<br>~200–250 kalori</div>
+      </div>
+    </div>
+    <div class="time-block">
+      <div class="time-label">19.00</div>
+      <div class="dot-wrap"><div class="dot water"></div></div>
+      <div class="block-card water">
+        <div class="block-title"><span class="icon">💧</span> Cek Air Harian</div>
+        <div class="block-detail">Sudah 2.5L? Kalau belum, kejar sekarang tapi stop jam 21.00</div>
+      </div>
+    </div>
+    <div class="time-block">
+      <div class="time-label">20.00</div>
+      <div class="dot-wrap"><div class="dot rest"></div></div>
+      <div class="block-card rest">
+        <div class="block-title"><span class="icon">📱</span> Waktu Santai</div>
+        <div class="block-detail">Kurangi layar terang 1 jam sebelum tidur supaya lebih mudah ngantuk</div>
+      </div>
+    </div>
+    <div class="time-block">
+      <div class="time-label">23.00</div>
+      <div class="dot-wrap"><div class="dot sleep"></div></div>
+      <div class="block-card sleep">
+        <div class="block-title"><span class="icon">🌙</span> Tidur Malam</div>
+        <div class="block-detail">Targetkan jam 23.00 (maksimal 23.30) · Bangun jam 03.00</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEAL PLAN -->
+<div id="makan" class="section">
+
+  <div class="warn-box">
+    ⚠️ <span>Porsi nasi dikurangi bertahap. Bulan 1–2 masih boleh nasi. Bulan 3–4 minimal. Bulan 5–6 usahakan tanpa nasi malam hari.</span>
+  </div>
+
+  <div class="week-grid" id="weekGrid"></div>
+</div>
+
+<!-- OLAHRAGA -->
+<div id="olahraga" class="section">
+  <div class="exercise-grid">
+    <div class="ex-card">
+      <div class="ex-icon">🚶</div>
+      <div>
+        <div class="ex-month">Bulan 1</div>
+        <div class="ex-title">Jalan 10.000 Langkah/Hari</div>
+        <div class="ex-desc">Fokus konsistensi dulu. Bisa dibagi pagi 6.000 + sore 4.000 langkah. Pace agak cepat — bisa ngobrol tapi sedikit ngos-ngosan. Bakar ~300–400 kal/hari.</div>
+        <div class="ex-tags">
+          <span class="ex-tag tag-green">Low Impact</span>
+          <span class="ex-tag tag-blue">60–75 menit</span>
+        </div>
+      </div>
+    </div>
+    <div class="ex-card">
+      <div class="ex-icon">🏃</div>
+      <div>
+        <div class="ex-month">Bulan 2</div>
+        <div class="ex-title">Jalan Cepat + Naik Tangga</div>
+        <div class="ex-desc">Pertahankan 10.000 langkah. Tambah sesi jalan cepat 20 menit atau naik-turun tangga 3–4 kali. Mulai biasakan gerakan lebih intens.</div>
+        <div class="ex-tags">
+          <span class="ex-tag tag-green">Moderate</span>
+          <span class="ex-tag tag-blue">70–80 menit</span>
+        </div>
+      </div>
+    </div>
+    <div class="ex-card">
+      <div class="ex-icon">💪</div>
+      <div>
+        <div class="ex-month">Bulan 3–4</div>
+        <div class="ex-title">Jalan + Bodyweight di Rumah</div>
+        <div class="ex-desc">Jalan tetap + tambahkan latihan ringan: squat 3x15, push-up dinding/lantai 3x10, plank 3x30 detik. Lakukan 3–4x seminggu setelah jalan pagi.</div>
+        <div class="ex-tags">
+          <span class="ex-tag tag-orange">Strength+Cardio</span>
+          <span class="ex-tag tag-blue">90 menit</span>
+          <span class="ex-tag tag-green">3–4x/minggu</span>
+        </div>
+      </div>
+    </div>
+    <div class="ex-card">
+      <div class="ex-icon">🔥</div>
+      <div>
+        <div class="ex-month">Bulan 5–6</div>
+        <div class="ex-title">Full Cardio + Strength Rutin</div>
+        <div class="ex-desc">Jogging ringan 30 menit + bodyweight lebih serius: squat, lunges, push-up reguler, plank progressif. Bisa mulai gym atau ikut senam jika mau. Target 5x/minggu.</div>
+        <div class="ex-tags">
+          <span class="ex-tag tag-orange">High Intensity</span>
+          <span class="ex-tag tag-blue">90–120 menit</span>
+          <span class="ex-tag tag-green">5x/minggu</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div id="progress" class="section">
+  <div class="progress-grid" id="progressGrid"></div>
+</div>
+
+<!-- TIPS -->
+<div id="tips" class="section">
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">⚖️</div>
+      <div>
+        <div class="tip-title">Timbang Seminggu Sekali</div>
+        <div class="tip-desc">Bukan tiap hari! Berat badan fluktuasi normal hingga 1–2 kg per hari (cairan, makanan). Timbang hari yang sama setiap minggu, pagi sebelum makan.</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🍍</div>
+      <div>
+        <div class="tip-title">Nanas Jangan Saat Perut Kosong</div>
+        <div class="tip-desc">Bromelain dalam nanas bagus untuk pencernaan tapi bisa perih jika lambung kosong. Makan nanas 30–60 menit setelah makan atau sebagai snack siang.</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💧</div>
+      <div>
+        <div class="tip-title">Lapar atau Haus?</div>
+        <div class="tip-desc">Minum segelas air dulu jika tiba-tiba lapar di luar jam makan. Tunggu 15 menit. Kalau masih lapar baru makan. Sering kali tubuh salah interpretasi sinyal haus sebagai lapar.</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🚫</div>
+      <div>
+        <div class="tip-title">Yang Harus Dihindari</div>
+        <div class="tip-desc">Gorengan · Minuman manis (teh manis, es kopi gula) · Mie instan · Makanan ultra-proses · Cemilan kerupuk/chiki · Nasi porsi besar malam hari.</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📸</div>
+      <div>
+        <div class="tip-title">Foto Progress, Bukan Cuma Timbangan</div>
+        <div class="tip-desc">Foto dari depan dan samping setiap awal bulan. Perubahan bentuk tubuh sering lebih terlihat dari foto daripada angka timbangan, terutama saat mulai olahraga.</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌽</div>
+      <div>
+        <div class="tip-title">Jagung = Pengganti Nasi Terbaik</div>
+        <div class="tip-desc">Jagung rebus mengenyangkan lebih lama dari nasi karena serat lebih tinggi. 1 tongkol (~130 kal) vs nasi 1 centong (~200 kal). Selalu rebus atau kukus, jangan bakar pakai mentega.</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🛑</div>
+      <div>
+        <div class="tip-title">Jangan Skip Makan</div>
+        <div class="tip-desc">Melewati waktu makan bikin metabolisme lambat dan ujungnya kalap makan lebih banyak. Makan teratur 3x sehari adalah kunci utama, lebih penting dari pilihan makanannya.</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">😴</div>
+      <div>
+        <div class="tip-title">Tidur = Bagian dari Diet</div>
+        <div class="tip-desc">Kurang tidur naikan hormon ghrelin (lapar) dan turunkan leptin (kenyang). Konsisteni jadwal tidur sama pentingnya dengan konsistensi makan dan olahraga.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL RESEP -->
+<div class="modal-overlay" id="resepModal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Resep</div>
+      <div class="modal-close" onclick="closeModal()">✕</div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ===================== RESEP DATABASE =====================
+const resepDB = {
+  "sayur-bening-bayam-jagung": {
+    title: "Sayur Bening Bayam Jagung",
+    rotasi: "A", kal: "~120 kal",
+    bahan: ["1 ikat bayam, siangi", "1 tongkol jagung manis, potong 3-4 bagian", "1 wortel, iris serong", "3 siung bawang putih, iris tipis", "2 siung bawang merah, iris", "500 ml air", "½ sdt garam", "¼ sdt gula pasir"],
+    steps: ["Didihkan air, masukkan bawang putih dan bawang merah langsung (tidak ditumis).", "Masukkan jagung dan wortel, rebus sampai wortel empuk ~8–10 menit.", "Masukkan bayam, garam, dan gula. Aduk, matikan api segera setelah bayam layu (~30 detik).", "Sajikan hangat. Minum kuahnya juga — mengenyangkan!"],
+    note: "💡 Jangan terlalu lama masak bayam — nutrisi hilang dan warna jadi kecoklatan."
+  },
+  "tumis-kangkung-cabe": {
+    title: "Tumis Kangkung Cabe",
+    rotasi: "B", kal: "~110 kal",
+    bahan: ["1 ikat kangkung, siangi", "3 siung bawang putih, cincang", "3 siung bawang merah, iris", "3 buah cabai merah, iris", "2 buah cabai rawit (opsional)", "1 sdt kecap manis", "½ sdt garam", "1 sdt minyak goreng", "2 sdm air"],
+    steps: ["Panaskan minyak, tumis bawang putih dan bawang merah sampai harum ~1 menit.", "Masukkan cabai merah dan rawit, tumis 30 detik.", "Masukkan kangkung dan air, aduk cepat.", "Tambahkan kecap manis dan garam. Masak sampai kangkung layu tapi masih hijau ~2 menit. Jangan terlalu lama!"],
+    note: "🌶️ Pedes boleh — capsaicin bantu bakar kalori lebih!"
+  },
+  "sup-tahu-telur-wortel": {
+    title: "Sup Tahu Telur Wortel Bayam",
+    rotasi: "A", kal: "~210 kal",
+    bahan: ["200g tahu putih, potong dadu", "2 butir telur", "1 wortel, iris bulat", "1 ikat bayam, siangi", "3 siung bawang putih, geprek", "3 siung bawang merah, iris", "600 ml air", "½ sdt garam", "½ sdt kaldu bubuk (opsional)", "1 sdt minyak"],
+    steps: ["Tumis bawang putih dan bawang merah dengan minyak sampai harum ~2 menit.", "Tuang air, didihkan. Masukkan wortel, masak 5 menit.", "Masukkan tahu. Kocok lepas telur, tuang perlahan sambil diaduk supaya jadi serutan telur dalam sup.", "Masukkan bayam, garam, kaldu bubuk. Matikan api segera setelah bayam layu.", "Sajikan panas, tanpa nasi."],
+    note: "💡 Tahu bisa dikukus 5 menit dulu supaya lebih padat dan tidak hancur."
+  },
+  "orak-arik-telur-bayam": {
+    title: "Orak-arik Telur + Tumis Bayam Pedas",
+    rotasi: "B", kal: "~200 kal",
+    bahan: ["2 butir telur, kocok lepas", "1 ikat bayam, siangi", "2 siung bawang putih, cincang", "2 siung bawang merah, iris", "2 cabai rawit, iris", "½ sdt garam", "sedikit lada bubuk", "1 sdt minyak"],
+    steps: ["Panaskan ½ sdt minyak. Tumis bawang putih + bawang merah + cabai rawit sampai harum.", "Masukkan bayam, aduk cepat ~1 menit sampai layu. Beri sedikit garam. Angkat, sisihkan.", "Di wajan yang sama, tambahkan sisa minyak. Tuang telur kocok, biarkan sebentar lalu orak-arik sampai matang.", "Sajikan orak-arik telur bersama tumis bayam."],
+    note: "⚡ Masak cepat supaya bayam tetap hijau dan telur tidak kering."
+  },
+  "sayur-bening-wortel-tahu": {
+    title: "Sayur Bening Wortel Tahu",
+    rotasi: "A", kal: "~150 kal",
+    bahan: ["150g tahu, potong kotak kecil", "2 wortel, iris serong", "1 ikat bayam, siangi", "1 jagung muda, serut (opsional)", "3 siung bawang putih, iris", "2 siung bawang merah, iris", "500 ml air", "½ sdt garam", "¼ sdt gula"],
+    steps: ["Didihkan air bersama bawang putih dan bawang merah.", "Masukkan wortel dan jagung, rebus 8 menit sampai empuk.", "Masukkan tahu, masak 3 menit.", "Masukkan bayam, garam, gula. Matikan api setelah bayam layu."],
+    note: "💡 Versi ini lebih tebal dan mengenyangkan karena ada tahu — cocok untuk makan siang pengganti nasi."
+  },
+  "tumis-tahu-kangkung-telur": {
+    title: "Tumis Tahu Kangkung Telur",
+    rotasi: "B", kal: "~230 kal",
+    bahan: ["200g tahu putih/kuning, potong kotak", "1 ikat kangkung, siangi", "2 butir telur, kocok lepas", "3 siung bawang putih, cincang", "3 siung bawang merah, iris", "2 cabai merah, iris", "1 sdt kecap manis", "½ sdt garam", "1½ sdt minyak"],
+    steps: ["Tumis bawang putih, bawang merah, dan cabai dengan minyak sampai harum.", "Masukkan tahu, tambahkan kecap manis dan garam. Aduk sampai tahu agak kecoklatan ~3 menit.", "Geser tahu ke pinggir. Tuang telur di tengah, orak-arik setengah matang lalu aduk rata dengan tahu.", "Masukkan kangkung, aduk cepat ~1 menit sampai layu. Koreksi garam."],
+    note: "🔥 Pakai api besar supaya kangkung cepat matang dan tidak lembek."
+  },
+  "sup-pedas-tahu-wortel": {
+    title: "Sup Pedas Tahu Wortel",
+    rotasi: "A", kal: "~190 kal",
+    bahan: ["200g tahu, potong dadu", "1 wortel, iris", "1 ikat bayam, siangi", "2 siung bawang putih, geprek", "2 siung bawang merah, iris", "3 cabai merah, geprek", "1 batang serai, geprek", "600 ml air", "½ sdt garam", "1 sdt minyak"],
+    steps: ["Tumis bawang putih, bawang merah, cabai, dan serai sampai harum.", "Tuang air, didihkan. Masukkan wortel, rebus 5 menit.", "Masukkan tahu, masak 3 menit.", "Masukkan bayam, garam. Matikan api setelah bayam layu. Ambil serai sebelum disajikan."],
+    note: "🌶️ Serai bikin aroma harum dan efek hangat di perut — bagus untuk metabolisme."
+  },
+  "tumis-bayam-telur-cabe": {
+    title: "Tumis Bayam Telur Cabe Rawit",
+    rotasi: "B", kal: "~180 kal",
+    bahan: ["1 ikat bayam, siangi", "2 butir telur, orak-arik", "3 siung bawang putih, cincang", "3 siung bawang merah, iris", "4 cabai rawit, iris", "½ sdt garam", "sedikit lada", "1 sdt minyak"],
+    steps: ["Tumis bawang putih, bawang merah, dan cabai rawit sampai harum dan sedikit layu.", "Masukkan bayam, aduk cepat dengan api besar.", "Buat ruang di tengah wajan, masukkan telur dan orak-arik.", "Aduk semua rata, tambahkan garam dan lada. Matikan api."],
+    note: "⚡ Total waktu masak hanya ~5 menit — ideal untuk sarapan cepat jam 03.30."
+  },
+  "sup-jagung-tahu-pedas": {
+    title: "Sup Jagung Tahu Pedas",
+    rotasi: "A", kal: "~200 kal",
+    bahan: ["1 tongkol jagung, pipil", "150g tahu, potong dadu", "1 wortel, iris", "1 ikat kangkung, siangi", "3 siung bawang putih, iris", "2 bawang merah, iris", "2 cabai merah, iris", "600 ml air", "½ sdt garam", "1 sdt minyak"],
+    steps: ["Tumis bawang putih, bawang merah, dan cabai sebentar.", "Tuang air, masukkan jagung pipil dan wortel. Rebus 8 menit.", "Masukkan tahu, masak 3 menit.", "Masukkan kangkung dan garam. Matikan api setelah kangkung layu."],
+    note: "🌽 Jagung pipil lebih cepat matang. Bisa pakai jagung manis frozen juga."
+  },
+  "tumis-kangkung-tahu-bakar": {
+    title: "Kangkung Tumis + Tahu Bakar",
+    rotasi: "B", kal: "~220 kal",
+    bahan: ["1 ikat kangkung, siangi", "200g tahu, iris tebal lalu dibakar/dipanggang", "3 siung bawang putih, cincang", "3 siung bawang merah, iris", "3 cabai merah, iris", "1 sdt kecap manis", "½ sdt garam", "1 sdt minyak"],
+    steps: ["Olesi tahu dengan sedikit garam dan kecap. Bakar/panggang di teflon tanpa minyak hingga kecoklatan di kedua sisi ~10 menit. Sisihkan.", "Tumis bawang putih, bawang merah, cabai sampai harum.", "Masukkan kangkung dan sedikit air. Aduk cepat ~2 menit.", "Tambahkan garam, koreksi rasa. Sajikan kangkung dengan tahu bakar di sampingnya."],
+    note: "🔥 Tahu bakar lebih rendah minyak dari tahu goreng tapi tetap nikmat!"
+  }
+};
+
+// ===================== MEAL PLAN DATA =====================
+const weeks = [
+  {
+    label: "Minggu 1–2", phase: "Bulan 1–2 · Adaptasi", phaseClass: "phase-1",
+    meals: [
+      { time: "Sarapan 03.30", name: "Telur Rebus + Jagung", desc: "2 telur rebus + ½ tongkol jagung rebus", kal: "~260 kal" },
+      { time: "Snack 09.00", name: "Nanas Potong", desc: "1 mangkok kecil, jangan saat perut kosong", kal: "~70 kal" },
+      { time: "Makan Siang 12.00", name: "Nasi + Tahu + Sayur Bening Bayam Jagung", desc: "Nasi ½ centong + tahu goreng 2 potong + sayur bening", kal: "~380 kal", resepKey: "sayur-bening-bayam-jagung", rotasi: "A" },
+      { time: "Makan Malam 18.00", name: "Sup Tahu Telur Wortel Bayam", desc: "Tanpa nasi — makan sebelum jam 19.00", kal: "~210 kal", resepKey: "sup-tahu-telur-wortel", rotasi: "A" },
+    ]
+  },
+  {
+    label: "Minggu 3–4", phase: "Bulan 1–2 · Adaptasi", phaseClass: "phase-1",
+    meals: [
+      { time: "Sarapan 03.30", name: "Telur Dadar + Jagung", desc: "2 telur dadar tipis (minyak sedikit) + jagung ½ tongkol", kal: "~240 kal" },
+      { time: "Snack 09.00", name: "Nanas / Pisang / Semangka", desc: "Pilih 1 — jangan semuanya sekaligus", kal: "~70 kal" },
+      { time: "Makan Siang 12.00", name: "Nasi ¼ + Tahu Bacem + Tumis Kangkung Cabe", desc: "Nasi ¼ centong + tahu bacem/kukus + tumis kangkung pedas", kal: "~320 kal", resepKey: "tumis-kangkung-cabe", rotasi: "B" },
+      { time: "Makan Malam 18.00", name: "Orak-arik Telur + Tumis Bayam Pedas", desc: "Tanpa nasi", kal: "~200 kal", resepKey: "orak-arik-telur-bayam", rotasi: "B" },
+    ]
+  },
+  {
+    label: "Minggu 5–6", phase: "Bulan 3–4 · Intensifikasi", phaseClass: "phase-2",
+    meals: [
+      { time: "Sarapan 03.30", name: "Jagung + Telur Rebus", desc: "1 tongkol jagung rebus + 2 telur rebus", kal: "~270 kal" },
+      { time: "Snack 09.00", name: "Nanas / Timun", desc: "Nanas 1 mangkok atau timun iris + sedikit garam", kal: "~50–70 kal" },
+      { time: "Makan Siang 12.00", name: "Nasi 3–4 sdm + Tahu + Sayur Bening Wortel Tahu", desc: "Porsi nasi sangat kecil + sayur bening padat isi", kal: "~270 kal", resepKey: "sayur-bening-wortel-tahu", rotasi: "A" },
+      { time: "Makan Malam 18.00", name: "Sup Pedas Tahu Wortel", desc: "Versi pedas — tanpa nasi", kal: "~190 kal", resepKey: "sup-pedas-tahu-wortel", rotasi: "A" },
+    ]
+  },
+  {
+    label: "Minggu 7–8", phase: "Bulan 3–4 · Intensifikasi", phaseClass: "phase-2",
+    meals: [
+      { time: "Sarapan 03.30", name: "Telur Rebus + Nanas", desc: "2 telur rebus + nanas potong", kal: "~220 kal" },
+      { time: "Snack 09.00", name: "Wortel Mentah / Timun", desc: "Cemilan segar rendah kalori", kal: "~30–50 kal" },
+      { time: "Makan Siang 12.00", name: "Jagung + Tumis Tahu Kangkung Telur", desc: "1 tongkol jagung rebus + tumis tahu kangkung telur", kal: "~300 kal", resepKey: "tumis-tahu-kangkung-telur", rotasi: "B" },
+      { time: "Makan Malam 18.00", name: "Tumis Bayam Telur Cabe Rawit", desc: "Pedas segar — tanpa nasi", kal: "~180 kal", resepKey: "tumis-bayam-telur-cabe", rotasi: "B" },
+    ]
+  },
+  {
+    label: "Minggu 9–10", phase: "Bulan 5–6 · Final Push", phaseClass: "phase-3",
+    meals: [
+      { time: "Sarapan 03.30", name: "2 Telur + Jagung / Nanas", desc: "Pilih: jagung ½ tongkol ATAU nanas — jangan keduanya", kal: "~200–230 kal" },
+      { time: "Snack 09.00", name: "Timun / Wortel / Nanas", desc: "Cemilan segar, rendah kalori, tinggi serat", kal: "~30–60 kal" },
+      { time: "Makan Siang 12.00", name: "Tahu Kukus + Sup Jagung Tahu Pedas", desc: "Porsi sayur besar, nasi 2–3 sdm opsional", kal: "~250 kal", resepKey: "sup-jagung-tahu-pedas", rotasi: "A" },
+      { time: "Makan Malam 18.00", name: "Sup Jagung Tahu Pedas", desc: "Versi makan malam — tanpa nasi, sebelum jam 19.00", kal: "~190 kal", resepKey: "sup-jagung-tahu-pedas", rotasi: "A" },
+    ]
+  },
+  {
+    label: "Minggu 11–12", phase: "Bulan 5–6 · Final Push", phaseClass: "phase-3",
+    meals: [
+      { time: "Sarapan 03.30", name: "Telur Dadar + Nanas", desc: "2 telur dadar tipis + nanas potong", kal: "~200 kal" },
+      { time: "Snack 09.00", name: "Timun / Wortel Mentah", desc: "Segar dan gratis kalori", kal: "~25–40 kal" },
+      { time: "Makan Siang 12.00", name: "Kangkung Tumis + Tahu Bakar", desc: "Tinggi protein, rendah minyak. Nasi 2 sdm opsional", kal: "~220 kal", resepKey: "tumis-kangkung-tahu-bakar", rotasi: "B" },
+      { time: "Makan Malam 18.00", name: "Tumis Kangkung Tahu Bakar + Telur Rebus", desc: "Tanpa nasi — kombinasi lauk lengkap", kal: "~200 kal", resepKey: "tumis-kangkung-tahu-bakar", rotasi: "B" },
+    ]
+  },
+];
+
+// ===================== RENDER WEEKS =====================
+const weekGrid = document.getElementById('weekGrid');
+weeks.forEach((w, i) => {
+  const card = document.createElement('div');
+  card.className = 'week-card';
+
+  const mealsHTML = w.meals.map(m => {
+    const resepBtn = m.resepKey
+      ? `<div class="resep-btn" onclick="openResep('${m.resepKey}')">🍳 Lihat Resep & Cara Masak</div>`
+      : '';
+    const rotTag = m.rotasi
+      ? `<span class="rotasi-label ${m.rotasi==='A'?'rot-a':'rot-b'}">Menu ${m.rotasi}</span>`
+      : '';
+    return `
+      <div class="meal-row">
+        <div class="meal-time">${m.time}</div>
+        <div class="meal-content">
+          ${rotTag}
+          <div class="meal-name">${m.name}</div>
+          <div class="meal-desc">${m.desc}</div>
+          <div class="meal-kal">${m.kal}</div>
+          ${resepBtn}
+        </div>
+      </div>`;
+  }).join('');
+
+  card.innerHTML = `
+    <div class="week-header" onclick="toggleWeek(${i})">
+      <span class="week-title">${w.label}</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="week-phase ${w.phaseClass}">${w.phase}</span>
+        <span class="chevron" id="chev${i}">▼</span>
+      </div>
+    </div>
+    <div class="week-body ${i===0?'open':''}" id="week${i}">${mealsHTML}</div>`;
+
+  weekGrid.appendChild(card);
+  if (i === 0) document.getElementById(`chev${i}`).classList.add('open');
+});
+
+function toggleWeek(i) {
+  document.getElementById(`week${i}`).classList.toggle('open');
+  document.getElementById(`chev${i}`).classList.toggle('open');
+}
+
+// ===================== MODAL RESEP =====================
+function openResep(key) {
+  const r = resepDB[key];
+  if (!r) return;
+  document.getElementById('modalTitle').textContent = r.title;
+  const rotColor = r.rotasi === 'A' ? 'rot-a' : 'rot-b';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="resep-section">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <span class="rotasi-label ${rotColor}">Menu ${r.rotasi}</span>
+        <span style="font-size:11px;color:var(--green);font-family:'Syne',sans-serif;font-weight:700">${r.kal}</span>
+      </div>
+    </div>
+    <div class="resep-section">
+      <div class="resep-section-title">🛒 Bahan-bahan</div>
+      <ul class="bahan-list">${r.bahan.map(b=>`<li class="bahan-item">${b}</li>`).join('')}</ul>
+    </div>
+    <div class="resep-section">
+      <div class="resep-section-title">👨‍🍳 Cara Masak</div>
+      <ol class="step-list">${r.steps.map((s,i)=>`<li class="step-item"><span class="step-num">${i+1}</span><span>${s}</span></li>`).join('')}</ol>
+    </div>
+    <div class="resep-note">${r.note}</div>`;
+  document.getElementById('resepModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('resepModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target.id === 'resepModal') closeModal();
+}
+
+// Progress data
+const progressData = [
+  { month: "Bulan 1", range: "Target: −2 sampai −3 kg", pct: 12, note: "Fase adaptasi. Tubuh mulai menyesuaikan pola makan & olahraga. Normal jika perasaan lapar meningkat di minggu pertama." },
+  { month: "Bulan 2", range: "Target: −3 sampai −4 kg", pct: 27, note: "Metabolisme mulai menyesuaikan. Energi dari olahraga mulai terasa. Pertahankan konsistensi." },
+  { month: "Bulan 3", range: "Target: −4 sampai −5 kg", pct: 47, note: "Mulai tambah latihan kekuatan. Berat badan mungkin sempat stagnan 1–2 minggu — normal, jangan berhenti." },
+  { month: "Bulan 4", range: "Target: −4 sampai −5 kg", pct: 67, note: "Setengah perjalanan! Evaluasi progres dengan foto. Pertimbangkan konsultasi ahli gizi jika stuck." },
+  { month: "Bulan 5", range: "Target: −3 sampai −4 kg", pct: 82, note: "Intensitas olahraga ditingkatkan. Pola makan sudah terbiasa. Jaga agar tidak longgar di akhir perjalanan." },
+  { month: "Bulan 6", range: "Target: −3 sampai −4 kg", pct: 100, note: "Final push! Konsisten sampai selesai. Setelah target tercapai, pertahankan pola makan & olahraga — jangan langsung balik ke kebiasaan lama." },
+];
+
+const progGrid = document.getElementById('progressGrid');
+progressData.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'prog-card';
+  card.innerHTML = `
+    <div class="prog-header">
+      <span class="prog-month">${p.month}</span>
+      <span class="prog-range">${p.range}</span>
+    </div>
+    <div class="prog-bar-bg"><div class="prog-bar" style="width:${p.pct}%"></div></div>
+    <div class="prog-note">${p.note}</div>
+  `;
+  progGrid.appendChild(card);
+});
+</script>
+</body>
+</html>
